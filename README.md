@@ -85,10 +85,3 @@ Production build:
 npm run build     # output in dist/
 npm run preview   # preview the build locally
 ```
-
-## Deploy to Vercel
-
-1. Sign in at [vercel.com](https://vercel.com) with GitHub.
-2. Click **Add New → Project** and import `typing-letters-game`.
-3. Vercel detects Vite automatically (Build Command `npm run build`, Output Directory `dist`).
-4. Click **Deploy**, then paste the resulting URL into the "Live demo" line above.
