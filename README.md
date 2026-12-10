@@ -2,7 +2,7 @@
 
 A small React game that tests your reaction speed and touch typing: a random letter appears and you have to press the matching key before time runs out. Every correct answer shortens the time limit.
 
-**Live demo:** https://typing-letters-game.vercel.app *(replace with your actual Vercel URL after deploying)*
+[Demo](https://typing-letters-game.vercel.app)
 
 ## How the code works
 
