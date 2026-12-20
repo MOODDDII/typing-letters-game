@@ -17,6 +17,14 @@ body {
   height: 100vh;
 }
 
+.letter-display {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
 .start-screen {
   display: flex;
   flex-direction: column;
@@ -34,6 +42,13 @@ button {
   scale: 1.6;
   border-radius: 16px;
   margin-bottom: 40px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+button:hover {
+  background-color: #5BC0BE;
+  color: #1C2541;
+  cursor: pointer;
 }
 
 h1 {
@@ -46,11 +61,56 @@ h1 {
   justify-content: center;
   align-items: center;
   border-radius: 40px;
-  corner-shape: squircle;
+  animation: appear 0.5s ease-in-out;
+}
+
+h1::selection{
+  background: none;
 }
 
 p {
   color: #3A506B;
   font-size: 18px;
+}
+
+.timer-bar {
+  width: 300px;
+  height: 12px;
+  background-color: #1C2541;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.timer-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #5BC0BE;
+  transform-origin: left;
+  animation: countdown var(--duration) linear forwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    scale: 1;
+  }
+}
+
+@keyframes countdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
 }
 

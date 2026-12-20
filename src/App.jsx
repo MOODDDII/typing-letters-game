@@ -4,7 +4,7 @@ const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 function getRandomLetter(time = 3000) {
   const randomIndex = Math.floor(Math.random() * alpha.length);
-  return { letter: alpha[randomIndex], time };
+  return { letter: alpha[randomIndex], time, id: crypto.randomUUID() };
 }
 
 function App() {
@@ -45,11 +45,15 @@ function App() {
             Start Game
           </button>
           <p>Press the correct letter as it appears!</p>
-          <p>Don't look on keyboard.</p>
         </div>
       ) : (
-        <div className="letter-display">
+        <div key={round.id} className="letter-display">
           <h1>{round.letter}</h1>
+
+          <div
+            className="timer-bar"
+            style={{ "--duration": `${round.time}ms` }}
+          />
         </div>
       )}
     </div>
